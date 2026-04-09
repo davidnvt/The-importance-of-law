@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: The Importance of Law | Matching Headings & Summary | IELTS VĂN THẮNG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-body: #f0f4fa;
+            --b2-color: #2c9c6e;
+            --border-light: #e9edf2;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f2f5f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 14px;
+            color: #1e2a3e;
+        }
+        .dashboard { display: flex; height: 100%; width: 100%; }
+        .reading-section {
+            width: 55%;
+            background: #ffffff;
+            overflow-y: auto;
+            padding: 28px 32px;
+            border-right: 1px solid #e6edf4;
+        }
+        .quiz-section {
+            width: 45%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 24px 28px;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #e9edf2; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #b9c4cf; border-radius: 10px; }
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0b2b3b;
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        h1 i { color: #2c7da0; }
+        .subtitle { font-size: 0.75rem; font-style: italic; color: #5b7a9a; margin-bottom: 0.5rem; }
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 5px 14px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.75rem;
+            color: #1f5068;
+            text-decoration: none;
+        }
+        .brand-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0.3rem 0 0.8rem;
+        }
+        .badge-passage {
+            background: #eef2fa;
+            padding: 5px 12px;
+            border-radius: 60px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+        p {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+        .para-with-drop {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 1.2rem;
+        }
+        .para-label {
+            font-weight: 800;
+            font-size: 1rem;
+            background: #eef2f9;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 30px;
+            flex-shrink: 0;
+        }
+        .para-content { flex: 1; }
+        .drop-slot-passage {
+            background: #f8f9fc;
+            border: 2px dashed #b9c4cf;
+            border-radius: 20px;
+            min-width: 200px;
+            max-width: 100%;
+            padding: 6px 12px;
+            font-weight: 500;
+            font-size: 0.7rem;
+            color: #2c5a6e;
+            margin-left: 8px;
+            display: inline-block;
+            cursor: pointer;
+            margin-bottom: 6px;
+        }
+        .drop-slot-passage.drag-over { background: #e0f0e8; border-color: var(--b2-color); }
+        .drop-slot-passage.filled { background: #e6f4ea; border: 2px solid var(--b2-color); cursor: grab; }
+        .quiz-card {
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 24px;
+            padding: 20px 24px;
+            border: 1px solid #eef2f8;
+        }
+        .section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0b3b4f;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #2c9c6e;
+            display: inline-block;
+        }
+        .headings-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+            background: #fefaf0;
+            padding: 12px;
+            border-radius: 28px;
+            border: 1px solid #ffe1b3;
+        }
+        .heading-drag {
+            background: white;
+            border: 2px solid var(--b2-color);
+            border-radius: 40px;
+            padding: 6px 18px;
+            font-weight: 600;
+            font-size: 0.7rem;
+            cursor: grab;
+            white-space: nowrap;
+            display: inline-block;
+        }
+        .heading-drag:active { cursor: grabbing; }
+        .mc-options {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 12px 16px;
+            margin: 12px 0;
+            font-size: 0.75rem;
+            line-height: 1.5;
+        }
+        .mc-options p { margin-bottom: 6px; font-size: 0.75rem; }
+        .mc-selectors {
+            display: flex;
+            gap: 20px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .mc-selectors select {
+            padding: 8px 12px;
+            border-radius: 40px;
+            border: 1px solid #cbd5e1;
+            background: white;
+            font-size: 0.8rem;
+            min-width: 120px;
+        }
+        .warning-note {
+            font-size: 0.65rem;
+            color: #c0392b;
+            margin-top: 8px;
+        }
+        .summary-input {
+            display: inline-block;
+            width: 110px;
+            margin: 0 4px;
+            vertical-align: middle;
+        }
+        .summary-input input {
+            width: 100%;
+            padding: 6px 8px;
+            font-size: 0.75rem;
+            border-radius: 40px;
+            border: 1.5px solid #dce5ec;
+            text-align: center;
+        }
+        .summary-input input:focus { border-color: #2c9c6e; outline: none; }
+        .btn-submit {
+            background: #2c7da0;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            margin-top: 16px;
+        }
+        .btn-submit:hover { background: #1f5e7e; }
+        .btn-submit:disabled { background: #b9cfdf; cursor: not-allowed; }
+        .score-area {
+            background: #ffffff;
+            border-radius: 60px;
+            padding: 8px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #e2edf5;
+        }
+        #scoreDisplay {
+            background: #2c9c6e;
+            color: white;
+            padding: 4px 14px;
+            border-radius: 60px;
+            font-weight: 700;
+        }
+        .reset-quiz {
+            background: #f0f4f9;
+            border: 1px solid #d0dee9;
+            border-radius: 60px;
+            padding: 5px 16px;
+            cursor: pointer;
+            font-size: 0.75rem;
+        }
+        .explanation-box {
+            background: #fef8e7;
+            border-radius: 16px;
+            padding: 12px 16px;
+            font-size: 0.7rem;
+            margin-top: 12px;
+            border-left: 4px solid #f4b942;
+            display: none;
+        }
+        .explanation-box.show { display: block; }
+        .word-detail {
+            background: #fff2df;
+            border-radius: 14px;
+            padding: 5px 10px;
+            margin-top: 8px;
+            font-size: 0.65rem;
+        }
+        .centered-heading {
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin: 12px 0 12px 0;
+            color: #1f3e48;
+            background: #eef2fa;
+            display: inline-block;
+            width: auto;
+            padding: 6px 20px;
+            border-radius: 40px;
+            letter-spacing: 0.5px;
+        }
+        .summary-wrapper {
+            text-align: center;
+            margin-bottom: 8px;
+        }
+        @media (max-width: 950px) {
+            .dashboard { flex-direction: column; }
+            .reading-section, .quiz-section { width: 100%; height: auto; }
+            body { overflow: auto; height: auto; }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="reading-section">
+        <div>
+            <h1><i class="fas fa-gavel"></i> The importance of law</h1>
+            <div class="subtitle">How legal frameworks shape our daily lives, professional roles, and public perception.</div>
+            <div class="brand-group">
+                <a href="#" class="brand-link"><i class="fab fa-facebook"></i> IELTS VĂN THẮNG - Academic Reading</a>
+                <span class="badge-passage"><i class="fas fa-paragraph"></i> 6 paragraphs (A-F)</span>
+            </div>
+        </div>
+
+        <!-- Paragraph A -->
+        <div class="para-with-drop" id="para-A">
+            <div class="para-label">A</div>
+            <div class="para-content">
+                <span class="drop-slot-passage" data-para="14" id="drop-14"></span>
+                <p><strong>A.</strong> The law influences all of us virtually all the time; it governs almost all aspects of our behavior, and even what happens to us when we are no longer alive. It affects us from the embryo onwards. It governs the air we breathe, the food and drink we consume, our travel, family relationships, and our property. It applies at the bottom of the ocean and in space. Each time we examine a label on a food product, engage in work as an employee or employer, travel on the roads, go to school to learn or to teach, stay in a hotel, borrow a library book, create or dissolve a commercial company, play sports, or engage the services of someone for anything from plumbing a sink to planning a city, we are in the world of law.</p>
+            </div>
+        </div>
+        <!-- Paragraph B -->
+        <div class="para-with-drop" id="para-B">
+            <div class="para-label">B</div>
+            <div class="para-content">
+                <span class="drop-slot-passage" data-para="15" id="drop-15"></span>
+                <p><strong>B.</strong> Law has also become much more widely recognised as the standard by which behavior needs to be judged. A very telling development in recent history is the way in which the idea of law has permeated all parts of social life. The universal standard of whether something is socially tolerated is progressively becoming whether it is legal, rather than something that has always been considered acceptable. In earlier times, most people were illiterate. Today, by contrast, a vast number of people can read, and it is becoming easier for people to take an interest in law, and for the general population to help actually shape the law in many countries. However, law is a versatile instrument that can be used equally well for the improvement or the degradation of humanity.</p>
+            </div>
+        </div>
+        <!-- Paragraph C -->
+        <div class="para-with-drop" id="para-C">
+            <div class="para-label">C</div>
+            <div class="para-content">
+                <span class="drop-slot-passage" data-para="16" id="drop-16"></span>
+                <p><strong>C.</strong> This, of course, puts law in a very significant position. In our rapidly developing world, all sorts of skills and knowledge are valuable. Those people, for example, with knowledge of computers, the internet, and communications technology are relied upon by the rest of us. There is now someone with IT skills or an IT help desk in every UK school, every company, every hospital, every local and central government office. Without their knowledge, many parts of commercial and social life today would seize up in minutes. But legal understanding is just as vital and as universally needed. The American comedian Jerry Seinfeld put it like this, 'We are all throwing the dice, playing the game, moving our pieces around the board, but if there is a problem, the lawyer is the only person who has read the inside of the top of the box.' In other words, the lawyer is the only person who has read and made sense of the rules.</p>
+            </div>
+        </div>
+        <!-- Paragraph D -->
+        <div class="para-with-drop" id="para-D">
+            <div class="para-label">D</div>
+            <div class="para-content">
+                <span class="drop-slot-passage" data-para="17" id="drop-17"></span>
+                <p><strong>D.</strong> The number of laws has never been greater. In the UK alone, about 35 new Acts of Parliament are produced every year, thereby delivering thousands of new rules. The legislative output of the British Parliament has more than doubled in recent times from 1,100 pages a year in the early 1970s, to over 2,500 pages a year today. Between 1997 and 2006, the legislature passed 365 Acts of Parliament and more than 32,000 legally binding statutory instruments. In a system with so much law, lawyers do a great deal not just to vindicate the rights of citizens and organizations but also to help develop the law through legal arguments, some of which are adapted by judges to become laws. Law courts can and do produce new law and revise old law, but they do so having heard the arguments of lawyers.</p>
+            </div>
+        </div>
+        <!-- Paragraph E -->
+        <div class="para-with-drop" id="para-E">
+            <div class="para-label">E</div>
+            <div class="para-content">
+                <span class="drop-slot-passage" data-para="18" id="drop-18"></span>
+                <p><strong>E.</strong> However, despite their important role in developing the rules, lawyers are not universally admired. Anti-lawyer jokes have a long history going back to the ancient Greeks. More recently the son of a famous Hollywood actor was asked at his junior school what his father did for a living, to which he replied, 'My daddy is a movie actor, and sometimes he plays the good guy, and sometimes he plays the lawyer.' For balance, though, it is worth remembering that there are and have been many heroic and revered lawyers such as the Roman philosopher and politician Cicero and Mahatma Gandhi, the Indian campaigner for independence.</p>
+            </div>
+        </div>
+        <!-- Paragraph F -->
+        <div class="para-with-drop" id="para-F">
+            <div class="para-label">F</div>
+            <div class="para-content">
+                <span class="drop-slot-passage" data-para="19" id="drop-19"></span>
+                <p><strong>F.</strong> People sometimes make comments that characterise lawyers as professionals whose concerns put personal reward above truth, or who gain financially from misfortune. There are undoubtedly lawyers that would fit that bill, just as there are some scientists, journalists and others in that category. But, in general, it is no more just to say that lawyers are bad because they make a living from people's problems than it is to make the same accusation in respect of nurses or IT consultants. A great many lawyers are involved in public law work, such as that involving civil liberties, housing and other issues. Such work is not lavishly remunerated and the quality of the service provided by these lawyers relies on considerable professional dedication. Moreover, much legal work has nothing to do with conflict or misfortune, but is primarily concerned with drafting documents. Another source of social disaffection for lawyers, and disaffection for the law, is a limited public understanding of how law works and how it could be changed. Greater clarity about these issues, maybe as a result of better public relations, would reduce many aspects of public dissatisfaction with the law.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span id="scoreDisplay">0 / 13</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // ---------- ANSWER KEY ----------
+    const correctMap = {
+        q14: "iv", q15: "vii", q16: "i", q17: "viii", q18: "vi", q19: "ii",
+        q22: "truth", q23: "journalists", q24: "nurses", q25: "dedication", q26: "documents"
+    };
+    const correctMCLetters = new Set(['C', 'D']);
+    
+    const headingFullTexts = [
+        { numeral: "i", text: "i Different areas of professional expertise" },
+        { numeral: "ii", text: "ii Reasons why it is unfair to criticise lawyers" },
+        { numeral: "iii", text: "iii The disadvantages of the legal system" },
+        { numeral: "iv", text: "iv The law applies throughout our lives" },
+        { numeral: "v", text: "v The law has affected historical events" },
+        { numeral: "vi", text: "vi A negative regard for lawyers" },
+        { numeral: "vii", text: "vii public's increasing ability to influence the law" },
+        { numeral: "viii", text: "viii growth in laws" }
+    ];
+    
+    let user = {
+        q14: "", q15: "", q16: "", q17: "", q18: "", q19: "",
+        q20: "", q21: "",
+        q22: "", q23: "", q24: "", q25: "", q26: ""
+    };
+    let submitted = false;
+    let dragHeadingNumeral = null;
+    
+    // Drag & drop logic
+    function onDragStart(e) {
+        const card = e.target.closest('.heading-drag');
+        if(card) {
+            dragHeadingNumeral = card.getAttribute('data-heading-num');
+            e.dataTransfer.setData("text/plain", dragHeadingNumeral);
+            card.classList.add('dragging');
+            return;
+        }
+        const dropSlot = e.target.closest('.drop-slot-passage');
+        if(dropSlot && dropSlot.classList.contains('filled')) {
+            const paraId = dropSlot.getAttribute('data-para');
+            const headingNum = user[`q${paraId}`];
+            if(headingNum) {
+                dragHeadingNumeral = headingNum;
+                e.dataTransfer.setData("text/plain", headingNum);
+                e.target.classList.add('dragging');
+            }
+        }
+    }
+    function onDragEnd(e) {
+        const card = e.target.closest('.heading-drag');
+        if(card) card.classList.remove('dragging');
+        const dropSlot = e.target.closest('.drop-slot-passage');
+        if(dropSlot) dropSlot.classList.remove('dragging');
+        dragHeadingNumeral = null;
+    }
+    function onDragOver(e) { e.preventDefault(); const dropSlot = e.target.closest('.drop-slot-passage'); if(dropSlot) dropSlot.classList.add('drag-over'); }
+    function onDragLeave(e) { const dropSlot = e.target.closest('.drop-slot-passage'); if(dropSlot) dropSlot.classList.remove('drag-over'); }
+    function onDrop(e) {
+        e.preventDefault();
+        const dropSlot = e.target.closest('.drop-slot-passage');
+        if(dropSlot) {
+            dropSlot.classList.remove('drag-over');
+            const newNumeral = dragHeadingNumeral || e.dataTransfer.getData("text/plain");
+            if(!newNumeral) return;
+            const paraId = dropSlot.getAttribute('data-para');
+            const oldNumeral = user[`q${paraId}`];
+            if(oldNumeral === newNumeral) return;
+            if(oldNumeral && oldNumeral !== "") addHeadingCardToList(oldNumeral);
+            const draggedCard = document.querySelector(`.heading-drag[data-heading-num="${newNumeral}"]`);
+            if(draggedCard && draggedCard.parentNode) draggedCard.remove();
+            user[`q${paraId}`] = newNumeral;
+            const fullText = headingFullTexts.find(h => h.numeral === newNumeral)?.text || newNumeral;
+            dropSlot.innerHTML = fullText;
+            dropSlot.classList.add('filled');
+            dropSlot.setAttribute('draggable', 'true');
+            return;
+        }
+        const container = e.target.closest('#drag-headings-container');
+        if(container) {
+            const headingNum = dragHeadingNumeral || e.dataTransfer.getData("text/plain");
+            if(!headingNum) return;
+            let paraToClear = null;
+            for(let i=14;i<=19;i++) if(user[`q${i}`] === headingNum) { paraToClear = i; break; }
+            if(paraToClear) {
+                user[`q${paraToClear}`] = "";
+                const slot = document.getElementById(`drop-${paraToClear}`);
+                if(slot) {
+                    slot.innerHTML = `<strong>${paraToClear}</strong>`;
+                    slot.classList.remove('filled');
+                    slot.setAttribute('draggable', 'false');
+                }
+                addHeadingCardToList(headingNum);
+            }
+        }
+    }
+    function addHeadingCardToList(numeral) {
+        const container = document.getElementById('drag-headings-container');
+        if(!container) return;
+        if(container.querySelector(`.heading-drag[data-heading-num="${numeral}"]`)) return;
+        const headingData = headingFullTexts.find(h => h.numeral === numeral);
+        if(!headingData) return;
+        const card = document.createElement('div');
+        card.className = 'heading-drag';
+        card.setAttribute('draggable', 'true');
+        card.setAttribute('data-heading-num', numeral);
+        card.textContent = headingData.text;
+        card.addEventListener('dragstart', onDragStart);
+        card.addEventListener('dragend', onDragEnd);
+        container.appendChild(card);
+    }
+    function rebuildHeadingsContainer() {
+        const container = document.getElementById('drag-headings-container');
+        if(!container) return;
+        container.innerHTML = '';
+        const usedNumerals = [];
+        for(let i=14;i<=19;i++) if(user[`q${i}`]) usedNumerals.push(user[`q${i}`]);
+        headingFullTexts.forEach(h => {
+            if(!usedNumerals.includes(h.numeral)) {
+                const card = document.createElement('div');
+                card.className = 'heading-drag';
+                card.setAttribute('draggable', 'true');
+                card.setAttribute('data-heading-num', h.numeral);
+                card.textContent = h.text;
+                card.addEventListener('dragstart', onDragStart);
+                card.addEventListener('dragend', onDragEnd);
+                container.appendChild(card);
+            }
+        });
+    }
+    
+    function enforceDistinctMC() {
+        const sel20 = document.getElementById('mc-20');
+        const sel21 = document.getElementById('mc-21');
+        if (!sel20 || !sel21) return;
+        const val20 = sel20.value;
+        const val21 = sel21.value;
+        if (val20 && val21 && val20 === val21) {
+            sel21.value = '';
+            if (sel21.id === 'mc-21') user.q21 = '';
+            alert('Please choose two different letters for questions 20 and 21.');
+        }
+    }
+    
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        if(!container) return;
+        let headingsHtml = `<div class="quiz-card"><div class="section-title">📌 Questions 14–19 (Matching Headings)</div><div style="margin-bottom:8px; font-size:0.7rem;"><i class="fas fa-hand-pointer"></i> Drag headings onto paragraphs. Drag from a paragraph back to the list to remove.</div><div class="headings-container" id="drag-headings-container"></div></div>`;
+        
+        // Questions 20-21
+        let mcHtml = `
+        <div class="quiz-card">
+            <div class="section-title">🔍 Questions 20–21 (Choose TWO letters)</div>
+            <div class="mc-options">
+                <p><strong>Which TWO of the following statements does the writer make about legal skills in today's world?</strong></p>
+                <p>A. There should be a person with legal training in every hospital.</p>
+                <p>B. Lawyers with experience in commercial law are the most in demand.</p>
+                <p>C. Knowledge of the law is as important as having computer skills.</p>
+                <p>D. Society could not function effectively without legal experts.</p>
+                <p>E. Schools should teach students about the law.</p>
+            </div>
+            <div class="mc-selectors">
+                <select id="mc-20" ${submitted ? 'disabled' : ''}>
+                    <option value="">-- First letter (20) --</option>
+                    <option value="A" ${user.q20 === 'A' ? 'selected' : ''}>A</option>
+                    <option value="B" ${user.q20 === 'B' ? 'selected' : ''}>B</option>
+                    <option value="C" ${user.q20 === 'C' ? 'selected' : ''}>C</option>
+                    <option value="D" ${user.q20 === 'D' ? 'selected' : ''}>D</option>
+                    <option value="E" ${user.q20 === 'E' ? 'selected' : ''}>E</option>
+                </select>
+                <select id="mc-21" ${submitted ? 'disabled' : ''}>
+                    <option value="">-- Second letter (21) --</option>
+                    <option value="A" ${user.q21 === 'A' ? 'selected' : ''}>A</option>
+                    <option value="B" ${user.q21 === 'B' ? 'selected' : ''}>B</option>
+                    <option value="C" ${user.q21 === 'C' ? 'selected' : ''}>C</option>
+                    <option value="D" ${user.q21 === 'D' ? 'selected' : ''}>D</option>
+                    <option value="E" ${user.q21 === 'E' ? 'selected' : ''}>E</option>
+                </select>
+            </div>
+            <div class="warning-note"><i class="fas fa-exclamation-triangle"></i> Note: The two selected letters must be different.</div>
+            <div id="exp-mc" class="explanation-box"></div>
+        </div>`;
+        
+        // Summary with centered "Lawyers as professionals"
+        let summaryHtml = `<div class="quiz-card">
+            <div class="section-title">📝 Questions 22–26 (Summary Completion)</div>
+            <div style="background:#f0f4fa; padding:12px; border-radius:18px; margin-bottom:14px; font-size:0.7rem;"><i class="fas fa-info-circle"></i> Complete the summary below. Choose <strong>ONE WORD ONLY</strong> from the passage for each answer. Write your answers in boxes 22-26.</div>
+            <div class="summary-wrapper">
+                <div class="centered-heading">Lawyers as professionals</div>
+            </div>
+            <div style="font-size:0.73rem; line-height:1.6;">People sometimes say that <span class="summary-input"><input type="text" id="inp-22" placeholder="22" ${submitted ? 'disabled' : ''} value="${user.q22}"></span> is of little interest to lawyers, who are more concerned with making money. This may well be the case with some individuals, in the same way that some <span class="summary-input"><input type="text" id="inp-23" placeholder="23" ${submitted ? 'disabled' : ''} value="${user.q23}"></span> or scientific experts may also be driven purely by financial greed. However, criticising lawyers because their work is concerned with people's problems would be similar to attacking IT staff or <span class="summary-input"><input type="text" id="inp-24" placeholder="24" ${submitted ? 'disabled' : ''} value="${user.q24}"></span> for the same reason. In fact, many lawyers focus on questions relating, for example, to housing or civil liberties, which requires them to have <span class="summary-input"><input type="text" id="inp-25" placeholder="25" ${submitted ? 'disabled' : ''} value="${user.q25}"></span> to their work. What's more, a lot of lawyers' time is spent writing <span class="summary-input"><input type="text" id="inp-26" placeholder="26" ${submitted ? 'disabled' : ''} value="${user.q26}"></span> rather than dealing with people's misfortunes.</div>
+            <div id="exp-summary" class="explanation-box"></div>
+        </div>`;
+        
+        container.innerHTML = headingsHtml + mcHtml + summaryHtml + `<button id="submitBtn" class="btn-submit" ${submitted ? 'disabled' : ''}>✅ Check Answers & Show Explanations</button>`;
+        rebuildHeadingsContainer();
+        
+        for(let i=14;i<=19;i++) {
+            const slot = document.getElementById(`drop-${i}`);
+            if(slot) {
+                if(user[`q${i}`]) {
+                    const fullText = headingFullTexts.find(h => h.numeral === user[`q${i}`])?.text || user[`q${i}`];
+                    slot.innerHTML = fullText;
+                    slot.classList.add('filled');
+                    slot.setAttribute('draggable', 'true');
+                } else {
+                    slot.innerHTML = `<strong>${i}</strong>`;
+                    slot.classList.remove('filled');
+                    slot.setAttribute('draggable', 'false');
+                }
+            }
+        }
+        document.querySelectorAll('.drop-slot-passage').forEach(slot => {
+            slot.removeEventListener('dragover', onDragOver);
+            slot.removeEventListener('dragleave', onDragLeave);
+            slot.removeEventListener('drop', onDrop);
+            slot.removeEventListener('dragstart', onDragStart);
+            slot.removeEventListener('dragend', onDragEnd);
+            slot.addEventListener('dragover', onDragOver);
+            slot.addEventListener('dragleave', onDragLeave);
+            slot.addEventListener('drop', onDrop);
+            slot.addEventListener('dragstart', onDragStart);
+            slot.addEventListener('dragend', onDragEnd);
+        });
+        const headingsContainer = document.getElementById('drag-headings-container');
+        if(headingsContainer) {
+            headingsContainer.addEventListener('dragover', (e) => e.preventDefault());
+            headingsContainer.addEventListener('drop', onDrop);
+        }
+        
+        if(!submitted) {
+            const mc20 = document.getElementById('mc-20');
+            const mc21 = document.getElementById('mc-21');
+            if(mc20) mc20.addEventListener('change', (e) => { user.q20 = e.target.value; enforceDistinctMC(); });
+            if(mc21) mc21.addEventListener('change', (e) => { user.q21 = e.target.value; enforceDistinctMC(); });
+            for(let i=22;i<=26;i++) {
+                document.getElementById(`inp-${i}`)?.addEventListener('input', (e) => { user[`q${i}`] = e.target.value.trim().toLowerCase(); });
+            }
+            document.getElementById('submitBtn')?.addEventListener('click', evaluateQuiz);
+        } else {
+            evaluateQuiz();
+        }
+    }
+    
+    function evaluateQuiz() {
+        submitted = true;
+        let totalScore = 0;
+        // Headings 14-19
+        for(let i=14;i<=19;i++) {
+            const ok = (user[`q${i}`] === correctMap[`q${i}`]);
+            if(ok) totalScore++;
+            const expDiv = document.getElementById(`exp-${i}`) || (()=>{
+                const nd = document.createElement('div'); nd.id = `exp-${i}`; nd.className = 'explanation-box';
+                const parent = document.getElementById(`drop-${i}`)?.parentElement?.parentElement;
+                if(parent) parent.appendChild(nd);
+                return nd;
+            })();
+            if(expDiv) {
+                expDiv.innerHTML = `<strong>${ok ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your: ${user[`q${i}`] || '(none)'} | Correct: ${correctMap[`q${i}`]}<br><br>📖 ${getHeadingExplanation(i)}`;
+                expDiv.classList.add('show');
+            }
+        }
+        // Multiple choice 20-21
+        const selected = new Set([user.q20, user.q21]);
+        const mcCorrect = (user.q20 && user.q21 && user.q20 !== user.q21 && selected.has('C') && selected.has('D'));
+        if(mcCorrect) totalScore += 2;
+        const mcExp = document.getElementById('exp-mc');
+        if(mcExp) {
+            mcExp.innerHTML = `<strong>${mcCorrect ? '✅ Correct (C and D)' : '❌ Incorrect'}</strong><br>Your choices: ${user.q20 || '?'} and ${user.q21 || '?'}<br><br>📖 <strong>Detailed explanation:</strong> Paragraph C states: "But legal understanding is just as vital and as universally needed" (matches C). Also: "Without their knowledge, many parts of commercial and social life today would seize up in minutes" – this means society could not function effectively without legal experts (matches D). No evidence for A, B, or E. Therefore correct answers are C and D.`;
+            mcExp.classList.add('show');
+        }
+        // Summary 22-26
+        let summaryScore = 0;
+        let sumHtml = "";
+        const summaryDetails = {
+            22: { word: "truth", ref: "Paragraph F: 'put personal reward above truth'" },
+            23: { word: "journalists", ref: "Paragraph F: 'some scientists, journalists and others'" },
+            24: { word: "nurses", ref: "Paragraph F: 'in respect of nurses or IT consultants'" },
+            25: { word: "dedication", ref: "Paragraph F: 'relies on considerable professional dedication'" },
+            26: { word: "documents", ref: "Paragraph F: 'primarily concerned with drafting documents'" }
+        };
+        for(let i=22;i<=26;i++) {
+            const ok = (user[`q${i}`] === correctMap[`q${i}`]);
+            if(ok) summaryScore++;
+            sumHtml += `<p><strong>${i}.</strong> Your: "${user[`q${i}`] || 'blank'}" → ${ok ? '✓ Correct' : '✗ Wrong (correct: '+correctMap[`q${i}`]+')'}</p>`;
+            sumHtml += `<div class="word-detail">📖 <strong>Explanation:</strong> ${summaryDetails[i].ref} → answer: <strong>${summaryDetails[i].word}</strong>.</div>`;
+        }
+        totalScore += summaryScore;
+        const sumExp = document.getElementById('exp-summary');
+        if(sumExp) {
+            sumExp.innerHTML = `<strong>📋 Summary results (22-26)</strong>${sumHtml}`;
+            sumExp.classList.add('show');
+        }
+        document.getElementById('scoreDisplay').innerText = `${totalScore} / 13`;
+        document.querySelectorAll('select, input, .heading-drag, .drop-slot-passage').forEach(el => { if(el.id !== 'resetQuizBtn') el.disabled = true; });
+        document.querySelectorAll('.heading-drag').forEach(el => el.setAttribute('draggable', 'false'));
+        const sb = document.getElementById('submitBtn'); if(sb) sb.disabled = true;
+    }
+    
+    function getHeadingExplanation(paraNum) {
+        const map = {
+            14: "Para A: law influences us from embryo to afterlife, covers all daily activities → 'The law applies throughout our lives' (iv).",
+            15: "Para B: law becomes standard, public can now help shape law → 'public's increasing ability to influence the law' (vii).",
+            16: "Para C: compares IT skills with legal knowledge, both vital → 'Different areas of professional expertise' (i).",
+            17: "Para D: number of laws has grown massively → 'growth in laws' (viii).",
+            18: "Para E: anti-lawyer jokes, not universally admired → 'A negative regard for lawyers' (vi).",
+            19: "Para F: defends lawyers, unfair criticism, dedication → 'Reasons why it is unfair to criticise lawyers' (ii)."
+        };
+        return map[paraNum];
+    }
+    
+    function resetAll() {
+        user = { q14:"",q15:"",q16:"",q17:"",q18:"",q19:"", q20:"",q21:"", q22:"",q23:"",q24:"",q25:"",q26:"" };
+        submitted = false;
+        renderQuiz();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+    }
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    renderQuiz();
+</script>
+</body>
+</html>
